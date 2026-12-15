@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ============ App ============ -->
+    <string name="app_name">Blue Sport</string>
+    <string name="version">Version : </string>
+    <string name="app_description">Watch sports channels and follow matches.</string>
+
+    <!-- ============ Navigation ============ -->
+    <string name="channels">Channels</string>
+    <string name="matches">Matches</string>
+    <string name="settings">Settings</string>
+
+    <!-- ============ Settings ============ -->
+    <string name="settings_title">Settings</string>
+    <string name="section_app">App</string>
+
+    <string name="theme">Appearance</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_auto">Auto</string>
+    <string name="theme_violet">Violet</string>
+    <string name="theme_blue">Blue</string>
+
+    <string name="language">Language</string>
+
+    <string name="section_info">Information</string>
+    <string name="channels_count">Number of channels</string>
+    <string name="app_info">App info</string>
+    <string name="app_info_value">Demo version</string>
+    <string name="copyright">Copyright</string>
+
+    <string name="section_support">Support</string>
+    <string name="contact_us">Contact us</string>
+    <string name="technical_support">Technical support</string>
+
+    <!-- ============ Channels ============ -->
+    <string name="channels_title">Channels</string>
+    <string name="refresh">Refresh</string>
+    <string name="search">Search</string>
+    <string name="close">Close</string>
+    <string name="search_channels_hint">Search channels</string>
+    <string name="no_channel_found">No channel by that name. Try another name or choose “All”.</string>
+    <string name="no_connection">No internet connection</string>
+    <string name="category_all">All</string>
+
+    <string name="refreshing">Refreshing</string>
+    <string name="refreshed">Updated</string>
+    <string name="refresh_failed">Update failed</string>
+    <string name="pull_to_refresh">Pull to refresh</string>
+    <string name="release_to_refresh">Release to refresh</string>
+
+    <string name="ad_placeholder">Ad space</string>
+
+    <!-- ============ Matches ============ -->
+    <string name="matches_title">Matches</string>
+    <string name="no_matches">No matches available</string>
+
+    <string name="match_tab_all">All</string>
+    <string name="match_tab_live">Live</string>
+    <string name="match_tab_upcoming">Upcoming</string>
+
+    <string name="status_live">LIVE</string>
+    <string name="status_upcoming">Upcoming</string>
+    <string name="status_finished">Ended</string>
+
+    <string name="no_channel_linked">No linked channel</string>
+    <string name="opening_channel">Opening</string>
+
+
+    <string name="time1">00:00</string>
+    <string name="error_message">Connection error</string>
+
+</resources>

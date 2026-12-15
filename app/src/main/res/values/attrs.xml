@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="cBackgroundMain" format="color" />
+    <attr name="cCardBg" format="color" />
+    <attr name="cCardStroke" format="color" />
+    <attr name="cCardSurface" format="color" />
+    <attr name="cAccent" format="color" />
+    <attr name="cTextPrimary" format="color" />
+    <attr name="cTextSecondary" format="color" />
+    <attr name="cDivider" format="color" />
+    <attr name="cDepartmentNormal" format="color" />
+    <attr name="cDepartmentSelected" format="color" />
+    <attr name="cDepartmentNormalStroke" format="color" />
+    <attr name="cDepartmentTextNormal" format="color" />
+    <attr name="cDepartmentTextSelected" format="color" />
+</resources>

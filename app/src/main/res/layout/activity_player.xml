@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:clickable="true"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/linear3"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <!-- Settings Holder (جهة البداية: عربي يمين / إنجليزي يسار) -->
+        <FrameLayout
+            android:id="@+id/settings_holder"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:clipChildren="true"
+            android:visibility="gone">
+
+            <include
+                layout="@layout/player_settings"
+                android:layout_width="300dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="start" />
+
+        </FrameLayout>
+
+        <RelativeLayout
+            android:id="@+id/relativelayout4"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center">
+
+            <!-- Video -->
+            <androidx.media3.ui.PlayerView
+                android:id="@+id/playerView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#000000"
+                app:show_buffering="when_playing"
+                app:use_controller="false" />
+
+            <!-- Logo -->
+            <ImageView
+                android:id="@+id/logo"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentBottom="true"
+                android:layout_margin="16dp"
+                android:alpha="0.35"
+                android:scaleType="fitCenter"
+                android:src="@drawable/logo" />
+
+            <!-- Ping -->
+            <LinearLayout
+                android:id="@+id/linear7"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="8dp"
+                android:gravity="start|bottom"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/ping_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="4dp"
+                    android:shadowColor="#99000000"
+                    android:shadowDx="1"
+                    android:shadowDy="1"
+                    android:shadowRadius="2"
+                    android:textColor="#F44336"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- Controls -->
+            <RelativeLayout
+                android:id="@+id/controls_overlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:focusable="true"
+                android:visibility="visible">
+
+                <!-- Top bar -->
+                <LinearLayout
+                    android:id="@+id/top_controls"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentTop="true"
+                    android:background="@drawable/controls_gradient_top"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+
+                    <LinearLayout
+                        android:id="@+id/back_button"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginEnd="4dp"
+                        android:background="@android:color/transparent"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:id="@+id/back_icon"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:focusable="false"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/back" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/titleTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/channel_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginEnd="10dp"
+                        android:ellipsize="end"
+                        android:gravity="start|center_vertical"
+                        android:maxLines="1"
+                        android:shadowColor="#80000000"
+                        android:shadowDx="0"
+                        android:shadowDy="1"
+                        android:shadowRadius="3"
+                        android:text="@string/app_name"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/linear14"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="12dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/re_service"
+                            android:layout_width="match_parent"
+                            android:layout_height="36dp"
+                            android:gravity="center_vertical" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Bottom bar -->
+                <LinearLayout
+                    android:id="@+id/bottom_controls"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentBottom="true"
+                    android:background="@drawable/controls_gradient_bottom"
+                    android:orientation="vertical">
+
+                    <!-- Seek -->
+                    <LinearLayout
+                        android:id="@+id/linear8"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp">
+
+                        <TextView
+                            android:id="@+id/time_text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:layout_marginEnd="4dp"
+                            android:alpha="0.8"
+                            android:lines="1"
+                            android:text="@string/time1"
+                            android:textColor="#FFFFFF"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <SeekBar
+                            android:id="@+id/seek_bar"
+                            android:layout_width="0dp"
+                            android:layout_height="28dp"
+                            android:layout_marginStart="4dp"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:max="1000"
+                            android:progressDrawable="@drawable/custom_seekbar_progress"
+                            android:rotation="-180"
+                            android:splitTrack="false"
+                            android:thumb="@drawable/custom_seekbar_thumb" />
+                    </LinearLayout>
+
+                    <!-- Buttons -->
+                    <LinearLayout
+                        android:id="@+id/linear9"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:layout_marginBottom="10dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <!-- Right-side tools -->
+                        <LinearLayout
+                            android:id="@+id/linear12"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:id="@+id/fullscreen_button"
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:layout_marginStart="4dp"
+                                android:layout_marginEnd="4dp"
+                                android:background="@android:color/transparent"
+                                android:focusable="true"
+                                android:focusableInTouchMode="true"
+                                android:gravity="center">
+
+                                <ImageView
+                                    android:id="@+id/fullscreen_icon"
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:focusable="false"
+                                    android:scaleType="fitCenter"
+                                    android:src="@drawable/fullscreen_exit" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/pip_button"
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:layout_marginStart="4dp"
+                                android:layout_marginEnd="4dp"
+                                android:background="@android:color/transparent"
+                                android:focusable="false"
+                                android:focusableInTouchMode="false"
+                                android:gravity="center">
+
+                                <ImageView
+                                    android:id="@+id/pip_icon"
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:focusable="false"
+                                    android:scaleType="fitCenter"
+                                    android:src="@drawable/pip" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/player_settings"
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:layout_marginStart="4dp"
+                                android:layout_marginEnd="4dp"
+                                android:background="@android:color/transparent"
+                                android:focusable="true"
+                                android:focusableInTouchMode="true"
+                                android:gravity="center">
+
+                                <ImageView
+                                    android:id="@+id/settings_icon"
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:focusable="false"
+                                    android:scaleType="fitCenter"
+                                    android:src="@drawable/ic_settings" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/mute_button"
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:layout_marginStart="4dp"
+                                android:layout_marginEnd="4dp"
+                                android:background="@android:color/transparent"
+                                android:focusable="true"
+                                android:focusableInTouchMode="true"
+                                android:gravity="center">
+
+                                <ImageView
+                                    android:id="@+id/mute_icon"
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:focusable="false"
+                                    android:scaleType="fitCenter"
+                                    android:src="@drawable/ic_volume_up" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Spacer -->
+                        <LinearLayout
+                            android:id="@+id/linear10"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="start" />
+
+                        <!-- Playback -->
+                        <LinearLayout
+                            android:id="@+id/linear11"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:padding="4dp">
+
+                            <LinearLayout
+                                android:id="@+id/forward_button"
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:layout_marginStart="4dp"
+                                android:background="@android:color/transparent"
+                                android:focusable="true"
+                                android:focusableInTouchMode="true"
+                                android:gravity="center">
+
+                                <ImageView
+                                    android:id="@+id/forward_icon"
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:focusable="false"
+                                    android:scaleType="fitCenter"
+                                    android:src="@drawable/forword" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/play_pause_button"
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:background="@android:color/transparent"
+                                android:focusable="true"
+                                android:focusableInTouchMode="true"
+                                android:gravity="center">
+
+                                <ImageView
+                                    android:id="@+id/play_pause_icon"
+                                    android:layout_width="28dp"
+                                    android:layout_height="28dp"
+                                    android:focusable="false"
+                                    android:scaleType="fitCenter"
+                                    android:src="@drawable/play" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/rewind_button"
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:layout_marginStart="4dp"
+                                android:background="@android:color/transparent"
+                                android:focusable="true"
+                                android:focusableInTouchMode="true"
+                                android:gravity="center">
+
+                                <ImageView
+                                    android:id="@+id/rewind_icon"
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:focusable="false"
+                                    android:scaleType="fitCenter"
+                                    android:src="@drawable/backword" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </RelativeLayout>
+
+            <!-- Loading / Error -->
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/loading_lottie"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_centerInParent="true"
+                android:visibility="gone"
+                app:lottie_autoPlay="true"
+                app:lottie_loop="true"
+                app:lottie_rawRes="@raw/loading" />
+
+            <TextView
+                android:id="@+id/error_message"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:alpha="0.6"
+                android:gravity="center"
+                android:padding="16dp"
+                android:text="@string/error_message"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+        </RelativeLayout>
+
+    </LinearLayout>
+
+    <!-- PiP -->
+    <LinearLayout
+        android:id="@+id/pip_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <RelativeLayout
+            android:id="@+id/relativelayout2"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.media3.ui.PlayerView
+                android:id="@+id/pip_player_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:resize_mode="fit"
+                app:show_buffering="never"
+                app:surface_type="texture_view"
+                app:use_controller="false" />
+
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/pip_loading_lottie"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_centerInParent="true"
+                android:visibility="gone"
+                app:lottie_autoPlay="true"
+                app:lottie_loop="true"
+                app:lottie_rawRes="@raw/loading" />
+
+            <TextView
+                android:id="@+id/pip_error_message"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:gravity="center"
+                android:maxWidth="300dp"
+                android:padding="16dp"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+        </RelativeLayout>
+    </LinearLayout>
+
+</LinearLayout>

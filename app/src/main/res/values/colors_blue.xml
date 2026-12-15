@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="blue_blur_clear">#17212B</color>
+    <color name="blue_blur_overlay">#2D17212B</color>
+
+    <color name="blue_primary">#FF5288C1</color>
+    <color name="blue_on_primary">#FFFFFFFF</color>
+    <color name="blue_ic_launcher_background">#17212B</color>
+
+    <color name="blue_background_main">#17212B</color>
+    <color name="blue_card_bg">#1E282F</color>
+    <color name="blue_card_stroke">#2F3B4C</color>
+    <color name="blue_card_surface">#232E3C</color>
+
+    <color name="blue_text_primary">#FFFFFF</color>
+    <color name="blue_text_secondary">#708499</color>
+
+    <color name="blue_accent_color">#5288C1</color>
+    <color name="blue_divider_color">#0E1621</color>
+    <color name="blue_icon_box_bg">#232E3C</color>
+
+    <color name="blue_social_bg">#232E3C</color>
+    <color name="blue_social_stroke">#2F3B4C</color>
+
+    <color name="blue_department_normal">#232E3C</color>
+    <color name="blue_department_selected">#5288C1</color>
+    <color name="blue_department_normal_stroke">#2F3B4C</color>
+    <color name="blue_department_text_normal">#FFFFFF</color>
+    <color name="blue_department_text_selected">#FFFFFF</color>
+</resources>    

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="violet_blur_clear">#1A0B2E</color>
+    <color name="violet_blur_overlay">#2D1A0B2E</color>
+
+    <color name="violet_primary">#FF9D4EDD</color>
+    <color name="violet_on_primary">#FFFFFFFF</color>
+    <color name="violet_ic_launcher_background">#1A0B2E</color>
+
+    <color name="violet_background_main">#1A0B2E</color>
+    <color name="violet_card_bg">#1F1035</color>
+    <color name="violet_card_stroke">#3D2560</color>
+    <color name="violet_card_surface">#2A1344</color>
+
+    <color name="violet_text_primary">#FFFFFF</color>
+    <color name="violet_text_secondary">#B8A5D0</color>
+
+    <color name="violet_accent_color">#9D4EDD</color>
+    <color name="violet_divider_color">#3D2560</color>
+    <color name="violet_icon_box_bg">#2A1344</color>
+
+    <color name="violet_social_bg">#2A1344</color>
+    <color name="violet_social_stroke">#3D2560</color>
+
+    <color name="violet_department_normal">#2A1344</color>
+    <color name="violet_department_selected">#9D4EDD</color>
+    <color name="violet_department_normal_stroke">#3D2560</color>
+    <color name="violet_department_text_normal">#FFFFFF</color>
+    <color name="violet_department_text_selected">#FFFFFF</color>
+</resources>

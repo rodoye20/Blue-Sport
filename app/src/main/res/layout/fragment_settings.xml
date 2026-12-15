@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/settings_scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/cBackgroundMain"
+    android:clipToPadding="false"
+    android:fitsSystemWindows="true"
+    android:paddingBottom="110dp"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:gravity="center_vertical"
+            android:text="@string/settings_title"
+            android:textColor="?attr/cTextPrimary"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/SettingsTitle"
+            android:text="@string/section_app" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="16dp">
+
+            <ImageView
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:src="@drawable/ic_logo"
+                android:tint="?attr/cAccent" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="14dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Blue Sport"
+                    android:textColor="?attr/cTextPrimary"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/version"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="?attr/cTextSecondary"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_description"
+                    android:textColor="?attr/cTextSecondary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ===== Theme (one row, 5 buttons) ===== -->
+        <TextView
+            style="@style/SettingsTitle"
+            android:text="@string/theme" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/glass_nav_bg"
+            android:padding="4dp">
+
+            <View
+                android:id="@+id/theme_indicator"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_gravity="left|top"
+                android:background="@drawable/radius_nav" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/theme_auto"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/theme_auto"
+                    android:textSize="11sp"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/theme_dark"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/theme_dark"
+                    android:textSize="11sp"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/theme_light"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/theme_light"
+                    android:textSize="11sp"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/theme_violet"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/theme_violet"
+                    android:textSize="11sp"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/theme_blue"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/theme_blue"
+                    android:textSize="11sp"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- ===== Language ===== -->
+        <TextView
+            style="@style/SettingsTitle"
+            android:text="@string/language" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/glass_nav_bg"
+            android:padding="4dp">
+
+            <View
+                android:id="@+id/lang_indicator"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_gravity="left|top"
+                android:background="@drawable/radius_nav" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <TextView
+                    android:id="@+id/lang_ar"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="العربية" />
+
+                <TextView
+                    android:id="@+id/lang_en"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="English" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- ===== Info ===== -->
+        <TextView
+            style="@style/SettingsTitle"
+            android:text="@string/section_info" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    style="@style/SettingsRow"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/channels_count" />
+
+                <TextView
+                    android:id="@+id/channel_count"
+                    style="@style/SettingsRow"
+                    android:layout_width="wrap_content"
+                    android:textColor="?attr/cTextSecondary"
+                    android:text="—" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="?attr/cDivider" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    style="@style/SettingsRow"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/app_info" />
+
+                <TextView
+                    style="@style/SettingsRow"
+                    android:layout_width="wrap_content"
+                    android:textColor="?attr/cTextSecondary"
+                    android:text="@string/app_info_value" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="?attr/cDivider" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    style="@style/SettingsRow"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/copyright" />
+
+                <TextView
+                    android:id="@+id/copyright_value"
+                    style="@style/SettingsRow"
+                    android:layout_width="wrap_content"
+                    android:textColor="?attr/cTextSecondary" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ===== Support ===== -->
+        <TextView
+            style="@style/SettingsTitle"
+            android:text="@string/section_support" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/contact"
+                style="@style/SettingsRow"
+                android:clickable="true"
+                android:focusable="true"
+                android:text="@string/contact_us"
+                android:drawableEnd="@drawable/ic_external_link"
+                android:drawableTint="?attr/cAccent" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="?attr/cDivider" />
+
+            <TextView
+                android:id="@+id/support"
+                style="@style/SettingsRow"
+                android:clickable="true"
+                android:focusable="true"
+                android:text="@string/technical_support"
+                android:drawableEnd="@drawable/ic_external_link"
+                android:drawableTint="?attr/cAccent" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

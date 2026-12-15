@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/settings_panel"
+    android:layout_width="300dp"
+    android:layout_height="match_parent"
+    android:background="@drawable/glass_side_bg"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/linear1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:padding="6dp">
+
+        <LinearLayout
+            android:id="@+id/linear5"
+            android:layout_width="50dp"
+            android:layout_height="match_parent"
+            android:gravity="center_horizontal|center_vertical"
+            android:orientation="vertical"
+            android:paddingTop="20dp"
+            android:paddingBottom="20dp">
+
+            <!-- تبويب الجودة -->
+            <LinearLayout
+                android:id="@+id/quality_tab"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:clickable="true"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="4dp">
+
+                <ImageView
+                    android:id="@+id/btnQuality"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:focusable="false"
+                    android:padding="4dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/server" />
+            </LinearLayout>
+
+            <!-- تبويب الصوت -->
+            <LinearLayout
+                android:id="@+id/audio_tab"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:background="@android:color/transparent"
+                android:clickable="true"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="4dp">
+
+                <ImageView
+                    android:id="@+id/btnAudio"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:focusable="false"
+                    android:padding="4dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/audio"
+                    android:tint="#FFFFFF" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <View
+            android:id="@+id/linear3"
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:layout_marginVertical="8dp"
+            android:background="#444444" />
+
+        <LinearLayout
+            android:id="@+id/linear2"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/linear6"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="6dp">
+
+                <TextView
+                    android:id="@+id/optionName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:focusable="false"
+                    android:gravity="center_horizontal|center_vertical"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:text="تلقائي"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp" />
+
+                <!-- زر الإغلاق -->
+                <LinearLayout
+                    android:id="@+id/exit_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:padding="4dp">
+
+                    <ImageView
+                        android:id="@+id/exit"
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:focusable="false"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/close" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerOptions"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:padding="6dp" />
+
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

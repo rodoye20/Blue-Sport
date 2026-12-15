@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="SettingsTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:textColor">?attr/cTextSecondary</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">@font/rodoye_font</item>
+    </style>
+
+    <style name="SettingsRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:textColor">?attr/cTextPrimary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/rodoye_font</item>
+    </style>
+
+    <style name="Base.Theme.BlueSport" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="cBackgroundMain">@color/background_main</item>
+        <item name="cCardBg">@color/card_bg</item>
+        <item name="cCardStroke">@color/card_stroke</item>
+        <item name="cCardSurface">@color/card_surface</item>
+        <item name="cAccent">@color/accent_color</item>
+        <item name="cTextPrimary">@color/text_primary</item>
+        <item name="cTextSecondary">@color/text_secondary</item>
+        <item name="cDivider">@color/divider_color</item>
+        <item name="cDepartmentNormal">@color/department_normal</item>
+        <item name="cDepartmentSelected">@color/department_selected</item>
+        <item name="cDepartmentNormalStroke">@color/department_normal_stroke</item>
+        <item name="cDepartmentTextNormal">@color/department_text_normal</item>
+        <item name="cDepartmentTextSelected">@color/department_text_selected</item>
+
+        <item name="colorPrimary">@color/accent_color</item>
+        <item name="colorAccent">@color/accent_color</item>
+        <item name="colorControlNormal">@color/text_secondary</item>
+        <item name="colorControlActivated">@color/accent_color</item>
+
+        <item name="android:windowBackground">@color/background_main</item>
+        <item name="android:statusBarColor">@color/background_main</item>
+        <item name="android:navigationBarColor">@color/background_main</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:fontFamily">@font/rodoye_font</item>
+    </style>
+
+    <style name="Theme.BlueSport" parent="Base.Theme.BlueSport" />
+
+    <style name="Theme.BlueSport.Violet" parent="Theme.BlueSport">
+        <item name="cBackgroundMain">@color/violet_background_main</item>
+        <item name="cCardBg">@color/violet_card_bg</item>
+        <item name="cCardStroke">@color/violet_card_stroke</item>
+        <item name="cCardSurface">@color/violet_card_surface</item>
+        <item name="cAccent">@color/violet_accent_color</item>
+        <item name="cTextPrimary">@color/violet_text_primary</item>
+        <item name="cTextSecondary">@color/violet_text_secondary</item>
+        <item name="cDivider">@color/violet_divider_color</item>
+        <item name="cDepartmentNormal">@color/violet_department_normal</item>
+        <item name="cDepartmentSelected">@color/violet_department_selected</item>
+        <item name="cDepartmentNormalStroke">@color/violet_department_normal_stroke</item>
+        <item name="cDepartmentTextNormal">@color/violet_department_text_normal</item>
+        <item name="cDepartmentTextSelected">@color/violet_department_text_selected</item>
+
+        <item name="colorPrimary">@color/violet_accent_color</item>
+        <item name="colorAccent">@color/violet_accent_color</item>
+        <item name="colorControlActivated">@color/violet_accent_color</item>
+        <item name="android:windowBackground">@color/violet_background_main</item>
+        <item name="android:statusBarColor">@color/violet_background_main</item>
+        <item name="android:navigationBarColor">@color/violet_background_main</item>
+    </style>
+
+    <style name="Theme.BlueSport.Blue" parent="Theme.BlueSport">
+        <item name="cBackgroundMain">@color/blue_background_main</item>
+        <item name="cCardBg">@color/blue_card_bg</item>
+        <item name="cCardStroke">@color/blue_card_stroke</item>
+        <item name="cCardSurface">@color/blue_card_surface</item>
+        <item name="cAccent">@color/blue_accent_color</item>
+        <item name="cTextPrimary">@color/blue_text_primary</item>
+        <item name="cTextSecondary">@color/blue_text_secondary</item>
+        <item name="cDivider">@color/blue_divider_color</item>
+        <item name="cDepartmentNormal">@color/blue_department_normal</item>
+        <item name="cDepartmentSelected">@color/blue_department_selected</item>
+        <item name="cDepartmentNormalStroke">@color/blue_department_normal_stroke</item>
+        <item name="cDepartmentTextNormal">@color/blue_department_text_normal</item>
+        <item name="cDepartmentTextSelected">@color/blue_department_text_selected</item>
+
+        <item name="colorPrimary">@color/blue_accent_color</item>
+        <item name="colorAccent">@color/blue_accent_color</item>
+        <item name="colorControlActivated">@color/blue_accent_color</item>
+        <item name="android:windowBackground">@color/blue_background_main</item>
+        <item name="android:statusBarColor">@color/blue_background_main</item>
+        <item name="android:navigationBarColor">@color/blue_background_main</item>
+    </style>
+
+</resources>

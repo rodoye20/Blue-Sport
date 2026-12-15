@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    
+    <!-- ظل خفيف أسفل الدائرة لإعطاء عمق -->
+    <item>
+        <shape android:shape="oval">
+            <size android:width="26dp" android:height="26dp" />
+            <solid android:color="#40000000" /> <!-- ظل أسود شفاف -->
+        </shape>
+    </item>
+
+    <!-- الدائرة الأساسية -->
+    <item
+        android:bottom="2dp"
+        android:left="2dp"
+        android:right="2dp"
+        android:top="2dp">
+        <shape android:shape="oval">
+            <size android:width="24dp" android:height="24dp" />
+            <!-- لون أبيض ناصع -->
+            <solid android:color="#FFFFFF" />
+            <!-- حد ملون حول الدائرة -->
+            <stroke
+                android:width="3dp"
+                android:color="#90711111" />
+        </shape>
+    </item>
+
+</layer-list>
+

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/department_container"
+    android:layout_width="wrap_content"
+    android:layout_height="40dp"
+    android:layout_marginEnd="8dp"
+    android:layoutDirection="rtl"
+    android:focusable="true"
+    android:focusableInTouchMode="false"
+    android:clickable="true"
+    android:nextFocusLeft="@+id/department_container"
+    android:nextFocusRight="@+id/department_container"
+    android:nextFocusUp="@+id/imageview_info"
+    android:nextFocusDown="@+id/channelRecyclerView">
+
+    <LinearLayout
+        android:id="@+id/container"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:gravity="center"
+        android:background="@drawable/department_normal">
+
+        <TextView
+            android:id="@+id/department_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="?attr/cDepartmentTextNormal"
+            android:textSize="14sp"
+            android:maxLines="1"
+            android:fontFamily="@font/rodoye_font"
+            android:ellipsize="end" />
+
+    </LinearLayout>
+
+</FrameLayout>

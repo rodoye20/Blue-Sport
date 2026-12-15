@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ============ App ============ -->
+    <string name="app_name">بلو سبورت</string>
+    <string name="version">الإصدار : </string>
+    <string name="app_description">تطبيق لمشاهدة القنوات الرياضية ومتابعة المباريات.</string>
+
+    <!-- ============ Navigation ============ -->
+    <string name="channels">القنوات</string>
+    <string name="matches">المباريات</string>
+    <string name="settings">الإعدادات</string>
+
+    <!-- ============ Settings ============ -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="section_app">التطبيق</string>
+
+    <string name="theme">المظهر</string>
+    <string name="theme_dark">داكن</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_auto">تلقائي</string>
+    <string name="theme_violet">البنفسجي</string>
+    <string name="theme_blue">أزرق</string>
+
+    <string name="language">اللغة</string>
+
+    <string name="section_info">المعلومات</string>
+    <string name="channels_count">عدد القنوات</string>
+    <string name="app_info">معلومات التطبيق</string>
+    <string name="app_info_value">نسخة تجريبية</string>
+    <string name="copyright">حقوق النشر</string>
+
+    <string name="section_support">الدعم</string>
+    <string name="contact_us">التواصل</string>
+    <string name="technical_support">الدعم الفني</string>
+
+    <!-- ============ Channels ============ -->
+    <string name="channels_title">القنوات</string>
+    <string name="refresh">تحديث</string>
+    <string name="search">بحث</string>
+    <string name="close">إغلاق</string>
+    <string name="search_channels_hint">ابحث عن قناة</string>
+    <string name="no_channel_found">لا توجد قناة بهذا الاسم. جرّب اسماً آخر أو اختر تصنيف «الكل».</string>
+    <string name="no_connection">لا يوجد اتصال بالإنترنت</string>
+    <string name="category_all">الكل</string>
+
+    <string name="refreshing">جارٍ التحديث</string>
+    <string name="refreshed">تم التحديث</string>
+    <string name="refresh_failed">فشل التحديث</string>
+    <string name="pull_to_refresh">اسحب للتحديث</string>
+    <string name="release_to_refresh">أفلت للتحديث</string>
+
+    <string name="ad_placeholder">مساحة إعلانية</string>
+
+    <!-- ============ Matches ============ -->
+    <string name="matches_title">المباريات</string>
+    <string name="no_matches">لا توجد مباريات حالياً</string>
+
+    <string name="match_tab_all">الكل</string>
+    <string name="match_tab_live">مباشرة</string>
+    <string name="match_tab_upcoming">قادمة</string>
+
+    <string name="status_live">مباشر</string>
+    <string name="status_upcoming">قادمة</string>
+    <string name="status_finished">انتهت</string>
+
+    <string name="no_channel_linked">لا توجد قناة مرتبطة</string>
+    <string name="opening_channel">جاري فتح</string>
+
+    <string name="time1">00:00</string>
+    <string name="error_message">خطاء في الاتصال</string>
+
+</resources>
