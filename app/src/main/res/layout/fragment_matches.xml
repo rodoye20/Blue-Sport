@@ -92,4 +92,5 @@
         android:textColor="?attr/cTextPrimary"
         android:textSize="13sp"
         android:visibility="gone" />
+    
 </FrameLayout>
