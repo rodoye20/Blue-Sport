@@ -1,34 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="blur_clear">#FFFFFF</color>
-    <color name="blur_overlay">#2DFFFFFF</color>
+    <color name="blur_clear">#F3F5F8</color>
+    <color name="blur_overlay">#2DF3F5F8</color>
 
-    <color name="primary">#FF3390EC</color>
+    <color name="primary">#FF3978C8</color>
     <color name="on_primary">#FFFFFFFF</color>
-    <color name="ic_launcher_background">#FFFFFF</color>
+    <color name="ic_launcher_background">#F3F5F8</color>
 
-    <color name="background_main">#FFFFFF</color>
+    <color name="background_main">#F3F5F8</color>
     <color name="card_bg">#FFFFFF</color>
-    <color name="card_stroke">#D0D7DE</color>
+    <color name="card_stroke">#E4E9F0</color>
 
-    <color name="text_primary">#000000</color>
-    <color name="text_secondary">#707579</color>
+    <color name="text_primary">#172338</color>
+    <color name="text_secondary">#78869A</color>
 
-    <color name="accent_color">#3390EC</color>
-    <color name="divider_color">#E5E5E5</color>
-    <color name="icon_box_bg">#F1F1F1</color>
+    <color name="accent_color">#3978C8</color>
+    <color name="divider_color">#E8ECF2</color>
+    <color name="icon_box_bg">#EDF1F7</color>
 
     <color name="social_bg">#FFFFFF</color>
-    <color name="social_stroke">#D0D7DE</color>
+    <color name="social_stroke">#E4E9F0</color>
 
-    <color name="card_surface">#F1F1F1</color>
+    <color name="card_surface">#EDF1F6</color>
     <color name="white">#FFFFFF</color>
 
     <color name="department_normal">#FFFFFF</color>
-    <color name="department_selected">#3390EC</color>
-    <color name="department_normal_stroke">#D0D7DE</color>
-    <color name="department_text_normal">#000000</color>
+    <color name="department_selected">#3978C8</color>
+    <color name="department_normal_stroke">#E0E6EF</color>
+    <color name="department_text_normal">#34445B</color>
     <color name="department_text_selected">#FFFFFF</color>
-    
-    <color name="live_red">#FF4D4D</color>
+
+    <color name="live_red">#E54852</color>
 </resources>

@@ -51,13 +51,25 @@ data class AppUpdate(
     val updateUrl: String
 )
 
+// ✅ إعلان (يُدار من لوحة التحكم)
+data class Ad(
+    val id: Int,
+    val imageUrl: String,
+    val linkUrl: String,
+    val startAt: Long,
+    val endAt: Long,
+    val sortOrder: Int,
+    val isActive: Boolean
+)
+
 data class Dataset(
     val settings: AppSettings,
     val categories: List<Category>,
     val channels: List<Channel>,
     val serversByChannel: Map<Int, List<Server>>,
     val update: AppUpdate?,
-    val lastUpdated: Long
+    val lastUpdated: Long,
+    val ads: List<Ad> = emptyList()
 ) {
     fun isEmpty() = channels.isEmpty()
 }
@@ -233,13 +245,31 @@ object Api {
             )
         }
 
+        // ✅ الإعلانات
+        val ads = mutableListOf<Ad>()
+        root.optJSONArray("ads")?.let { arr ->
+            for (i in 0 until arr.length()) {
+                val o = arr.getJSONObject(i)
+                ads += Ad(
+                    id = o.optInt("id"),
+                    imageUrl = o.optString("image_url", ""),
+                    linkUrl = o.optString("link_url", ""),
+                    startAt = o.optLong("start_at", 0L),
+                    endAt = o.optLong("end_at", 0L),
+                    sortOrder = o.optInt("sort_order", 0),
+                    isActive = o.optInt("is_active", 1) == 1
+                )
+            }
+        }
+
         return Dataset(
             settings = settings,
             categories = categories.sortedBy { it.sortOrder },
             channels = channels.sortedBy { it.sortOrder },
             serversByChannel = serversByChannel,
             update = update,
-            lastUpdated = root.optLong("last_updated", System.currentTimeMillis())
+            lastUpdated = root.optLong("last_updated", System.currentTimeMillis()),
+            ads = ads.sortedBy { it.sortOrder }
         )
     }
 

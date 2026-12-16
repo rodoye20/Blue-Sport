@@ -102,7 +102,7 @@ class MatchAdapter(private val onClick: (Match) -> Unit) :
 
         private fun loadLogo(imageView: ImageView, url: String?) {
             if (url.isNullOrEmpty()) {
-                imageView.setImageResource(R.drawable.aaa)
+                imageView.setImageResource(R.drawable.logo)
                 return
             }
             Glide.with(imageView)

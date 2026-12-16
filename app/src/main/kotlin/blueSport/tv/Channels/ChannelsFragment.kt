@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.graphics.drawable.RotateDrawable
+import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -23,6 +24,7 @@ import android.view.animation.LinearInterpolator
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -31,6 +33,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import blueSport.tv.Player.PlayerActivity
 import blueSport.tv.R
+import com.bumptech.glide.Glide
 import org.json.JSONArray
 import org.json.JSONObject
 import kotlin.math.abs
@@ -46,6 +49,8 @@ class ChannelsFragment : Fragment() {
     private lateinit var closeSearchButton: View
     private lateinit var refreshButton: ImageButton
     private lateinit var toast: TextView
+    private lateinit var adCard: View
+    private lateinit var adImage: ImageView
 
     private lateinit var categoryAdapter: CategoryAdapter
     private lateinit var channelAdapter: ChannelAdapter
@@ -61,6 +66,22 @@ class ChannelsFragment : Fragment() {
     private var busy: Boolean = false
     private var lastColumns: Int = 0
     private var lastClickTime = 0L
+
+    // ===== الإعلانات =====
+    private var ads: List<Ad> = emptyList()
+    private var boundAd: Ad? = null
+    private var adShown = false
+    private var adAnimator: ValueAnimator? = null
+    private val adRotateMs = 6000L
+    private val adTickMaxMs = 30_000L
+    private val adRunnable = object : Runnable {
+        override fun run() {
+            showNextAd()
+            if (activeAds().size > 1) ui.postDelayed(this, adRotateMs)
+        }
+    }
+    // يعيد تقييم الإعلانات عند وقت البداية/النهاية تلقائياً بدون أي تحديث
+    private val adTick = Runnable { refreshAdState() }
 
     private var refreshAnimator: ObjectAnimator? = null
     private val ui = Handler(Looper.getMainLooper())
@@ -114,6 +135,12 @@ class ChannelsFragment : Fragment() {
         closeSearchButton = view.findViewById(R.id.close_search)
         refreshButton = view.findViewById(R.id.refresh)
         toast = view.findViewById(R.id.toast)
+        adCard = view.findViewById(R.id.ad_card)
+        adImage = view.findViewById(R.id.ad_image)
+        adAnimator?.cancel()
+        adAnimator = null
+        adShown = false
+        boundAd = null
 
         setupRecyclers()
         setupPullToRefresh()
@@ -485,6 +512,7 @@ class ChannelsFragment : Fragment() {
 
         categoryAdapter.submit(items, selectedCategoryId)
         applyFilters()
+        applyAds(data.ads)
     }
 
     private fun applyFilters() {
@@ -506,6 +534,162 @@ class ChannelsFragment : Fragment() {
         } else {
             emptyView.visibility = View.GONE
             channelList.visibility = View.VISIBLE
+        }
+    }
+
+    // ==================== Ads ====================
+
+    private fun activeAds(): List<Ad> {
+        val now = System.currentTimeMillis()
+        return ads.filter {
+            it.isActive && it.imageUrl.isNotBlank() &&
+                (it.startAt == 0L || now >= it.startAt) &&
+                (it.endAt == 0L || now < it.endAt)
+        }.sortedBy { it.sortOrder }
+    }
+
+    private fun applyAds(list: List<Ad>) {
+        ads = list
+        refreshAdState()
+    }
+
+    // المصدر الوحيد لحالة البانر: يظهر/يختفي/يبدّل حسب الوقت الحالي
+    private fun refreshAdState() {
+        if (!isAdded || view == null) return
+        ui.removeCallbacks(adRunnable)
+        ui.removeCallbacks(adTick)
+
+        val active = activeAds()
+        if (active.isEmpty()) {
+            setAdBanner(false)
+        } else {
+            val target = active.firstOrNull { it.id == boundAd?.id } ?: active.first()
+            if (target != boundAd) bindAd(target)
+            setAdBanner(true)
+            if (active.size > 1) ui.postDelayed(adRunnable, adRotateMs)
+        }
+        scheduleAdTick()
+    }
+
+    // جدولة إعادة التقييم عند أقرب وقت بداية أو نهاية
+    private fun scheduleAdTick() {
+        val now = System.currentTimeMillis()
+        var next = Long.MAX_VALUE
+        for (a in ads) {
+            if (!a.isActive || a.imageUrl.isBlank()) continue
+            if (a.startAt > now) next = minOf(next, a.startAt)
+            if (a.endAt > now) next = minOf(next, a.endAt)
+        }
+        if (next == Long.MAX_VALUE) return
+        val delay = (next - now + 300).coerceIn(500L, adTickMaxMs)
+        ui.postDelayed(adTick, delay)
+    }
+
+    private fun showNextAd() {
+        val active = activeAds()
+        if (active.size < 2) {
+            refreshAdState()
+            return
+        }
+        val idx = active.indexOfFirst { it.id == boundAd?.id }
+        val next = active[(idx + 1) % active.size]
+        adImage.animate().cancel()
+        adImage.animate().alpha(0f).setDuration(150).withEndAction {
+            if (!isAdded || view == null) return@withEndAction
+            bindAd(next)
+            adImage.animate().alpha(1f).setDuration(150).start()
+        }.start()
+    }
+
+    private fun bindAd(ad: Ad) {
+        boundAd = ad
+        Glide.with(adImage).load(ad.imageUrl.trim()).centerCrop().into(adImage)
+        adCard.setOnClickListener {
+            if (ad.linkUrl.isBlank()) return@setOnClickListener
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(ad.linkUrl.trim())))
+            } catch (e: Exception) {
+                showToast("تعذّر فتح الرابط", 1500)
+            }
+        }
+    }
+
+    // إظهار/إخفاء البانر بنفس حركة مربع البحث (كل انتقال يلغي السابق)
+    private fun setAdBanner(show: Boolean) {
+        val card = adCard
+        val container = card.parent as? View ?: return
+
+        if (show == adShown) {
+            // حماية: الحالة "ظاهر" لكن الـ View مخفي → أعد الإظهار
+            val broken = show && card.visibility != View.VISIBLE && adAnimator?.isRunning != true
+            if (!broken) return
+        }
+
+        adAnimator?.cancel()
+        adAnimator = null
+        card.animate().cancel()
+        adShown = show
+        val lp = card.layoutParams
+
+        if (show) {
+            adImage.alpha = 1f
+            card.visibility = View.VISIBLE
+            card.alpha = 0f
+
+            val width = if (container.width > 0) container.width
+            else resources.displayMetrics.widthPixels
+            card.measure(
+                View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+            )
+            val targetHeight = card.measuredHeight
+
+            lp.height = 0
+            card.layoutParams = lp
+            card.animate().alpha(1f).setDuration(searchAnimMs).start()
+
+            adAnimator = ValueAnimator.ofInt(0, targetHeight).apply {
+                duration = searchAnimMs
+                addUpdateListener { anim ->
+                    lp.height = anim.animatedValue as Int
+                    card.layoutParams = lp
+                }
+                addListener(object : AnimatorListenerAdapter() {
+                    private var cancelled = false
+                    override fun onAnimationCancel(animation: Animator) { cancelled = true }
+                    override fun onAnimationEnd(animation: Animator) {
+                        if (cancelled) return
+                        lp.height = ViewGroup.LayoutParams.WRAP_CONTENT
+                        card.layoutParams = lp
+                    }
+                })
+                start()
+            }
+        } else {
+            if (card.visibility != View.VISIBLE) return
+            val startHeight = card.height
+
+            card.animate().alpha(0f).setDuration(searchAnimMs).start()
+
+            adAnimator = ValueAnimator.ofInt(startHeight, 0).apply {
+                duration = searchAnimMs
+                addUpdateListener { anim ->
+                    lp.height = anim.animatedValue as Int
+                    card.layoutParams = lp
+                }
+                addListener(object : AnimatorListenerAdapter() {
+                    private var cancelled = false
+                    override fun onAnimationCancel(animation: Animator) { cancelled = true }
+                    override fun onAnimationEnd(animation: Animator) {
+                        if (cancelled) return
+                        card.visibility = View.GONE
+                        lp.height = ViewGroup.LayoutParams.WRAP_CONTENT
+                        card.layoutParams = lp
+                        card.alpha = 1f
+                    }
+                })
+                start()
+            }
         }
     }
 
@@ -576,9 +760,19 @@ class ChannelsFragment : Fragment() {
         imm.hideSoftInputFromWindow(searchInput.windowToken, 0)
     }
 
+    override fun onResume() {
+        super.onResume()
+        // الوقت قد يكون تغيّر أثناء غياب الصفحة
+        if (view != null && ::adCard.isInitialized) refreshAdState()
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         ui.removeCallbacksAndMessages(null)
+        adAnimator?.cancel()
+        adAnimator = null
+        boundAd = null
+        adShown = false
         refreshAnimator?.cancel()
         refreshAnimator = null
         skeletonCategoryAdapter = null
