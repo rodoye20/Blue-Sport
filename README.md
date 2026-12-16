@@ -1,115 +1,162 @@
 <div align="center">
 
-# 🏆 Blue Sport — بلو سبورت
+<img src="screenshots/banner.png" alt="Blue Sport Banner" width="100%" />
 
-### تطبيق أندرويد لمشاهدة القنوات الرياضية ومتابعة المباريات المباشرة
-### Android sports streaming & live matches app
+# Blue Sport
 
-[![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://www.android.com)
-[![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
-[![Min SDK](https://img.shields.io/badge/Min%20SDK-21-blue?style=for-the-badge)](https://developer.android.com)
-[![Target SDK](https://img.shields.io/badge/Target%20SDK-36-blue?style=for-the-badge)](https://developer.android.com)
-[![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
+**تطبيق أندرويد لمشاهدة القنوات الرياضية ومتابعة المباريات المباشرة**
+
+[![Android](https://img.shields.io/badge/Android-5.0+-3DDC84?logo=android&logoColor=white&style=flat-square)](https://www.android.com)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.0-7F52FF?logo=kotlin&logoColor=white&style=flat-square)](https://kotlinlang.org)
+[![Media3](https://img.shields.io/badge/Media3-1.4-4285F4?logo=android&logoColor=white&style=flat-square)](https://developer.android.com/media/media3)
+[![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-6366f1?style=flat-square)](CONTRIBUTING.md)
 
 </div>
 
 ---
 
-## 📱 نظرة عامة | Overview
+## 📖 عن التطبيق
 
-**Blue Sport** تطبيق أندرويد لمشاهدة القنوات الرياضية ومتابعة المباريات المباشرة، مبني بالكامل بـ Kotlin مع واجهة عصرية تدعم 5 ثيمات مختلفة ولغتين (العربية والإنجليزية).
+**Blue Sport** تطبيق أندرويد متكامل لمشاهدة القنوات الرياضية ومتابعة المباريات المباشرة. مبني بالكامل بـ **Kotlin** مع واجهة عصرية تدعم **5 ثيمات** و**لغتين**، ومشغّل فيديو متقدم مبني على **ExoPlayer / Media3**، وطبقة أمان أصلية بـ **C++** لحماية الروابط الحساسة.
 
-يوفّر التطبيق تجربة سلسة مع قوائم قابلة للتصفية، بحث فوري، مشغل فيديو متقدم (ExoPlayer/Media3) مع دعم DRM و Picture-in-Picture، وطبقة أمان أصلية (C++) لإخفاء الروابط الحساسة.
-
-**Blue Sport** is an Android app for streaming sports channels and following live matches. Fully built in Kotlin with a modern UI supporting 5 themes and 2 languages (Arabic/English).
+**Blue Sport** is a full-featured Android sports app for streaming live channels and tracking matches. Built entirely in Kotlin with a modern UI supporting 5 themes, 2 languages, an ExoPlayer-based video player, and a native C++ security layer to protect sensitive endpoints.
 
 ---
 
-## ✨ المميزات | Features
+## 📱 لقطات الشاشة
 
-### 📺 القنوات | Channels
-- تصنيف القنوات حسب الفئة (Categories)
-- بحث فوري يتجاهل اختلافات (أ/إ/آ، ة/ه، المسافات)
-- شبكة ديناميكية تتكيّف مع حجم الشاشة (1 → 4 أعمدة)
-- سحب للتحديث (Pull-to-refresh) + زر تحديث مع أنميشن دوران
-- شعارات القنوات مع Glide/Coil
+<div align="center">
+
+| Channels | Matches | Player | Settings |
+|:---:|:---:|:---:|:---:|
+| <img src="screenshots/channels.png" width="180" /> | <img src="screenshots/matches.png" width="180" /> | <img src="screenshots/player.png" width="180" /> | <img src="screenshots/settings.png" width="180" /> |
+
+</div>
+
+> 📸 **قريباً** — ستُضاف لقطات للثيمات الخمسة (داكن، فاتح، بنفسجي، أزرق، تلقائي).
+
+---
+
+## ✨ المميزات
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 📺 القنوات
+- تصنيف حسب الفئة
+- بحث فوري ذكي (يتجاهل أ/إ/آ، ة/ه، المسافات)
+- شبكة ديناميكية (1 → 4 أعمدة)
+- Pull-to-refresh
+- شعارات عبر Glide
 - عدّاد القنوات النشطة
 
-### ⚽ المباريات | Matches
-- تكامل مع 365scores API
+</td>
+<td width="50%" valign="top">
+
+### ⚽ المباريات
+- تكامل 365scores API
 - تبويبات: الكل / مباشر / قادمة
-- عرض: البطولة، الفرق، الشعارات، النتيجة، دقيقة المباراة، القنوات الناقلة
-- ترجمة أسماء البطولات (عربي ↔ إنجليزي)
-- الضغط على مباراة → فتح المشغل على القناة الناقلة
-- شبكة تكيّفية (1 → 4 أعمدة حسب الجهاز)
-- تحديث تلقائي للبيانات الحية
+- عرض الفرق + النتائج + الدقيقة
+- القنوات الناقلة لكل مباراة
+- ترجمة البطولات تلقائياً
+- شبكة تكيّفية
 
-### 🎬 المشغل | Player
-- **ExoPlayer / Media3**
-- دعم HLS (`.m3u8`) و DASH (`.mpd`)
-- دعم DRM (Widevine, ClearKey, PlayReady)
-- قائمة سيرفرات متعددة لكل قناة (مرتبة حسب الأولوية)
-- **Picture-in-Picture** (PiP)
-- اختيار الجودة (تلقائي + يدوي)
-- اختيار المسار الصوتي
-- شريط تقدم + buffer + وقت
-- تحكم كامل بالسوار والأنميشن
-- وضع ملء الشاشة (immersive)
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-### 🎨 الثيمات | Themes
-| الثيم | الوصف |
-|---|---|
-| **تلقائي** | يتبع وضع النظام |
-| **داكن** | أسود نقي + لمسات زرقاء |
-| **فاتح** | تليجرام فاتح (أبيض + #3390EC) |
-| **بنفسجي** | Midnight Violet (#9D4EDD) |
-| **أزرق** | تليجرام داكن (#5288C1) |
+### 🎬 المشغل
+- ExoPlayer / Media3
+- HLS · DASH · SmoothStreaming
+- DRM: Widevine · ClearKey · PlayReady
+- سيرفرات متعددة (مرتبة)
+- Picture-in-Picture
+- اختيار الجودة + الصوت
+- ملء الشاشة immersive
 
-- تبديل فوري بدون إعادة تحميل البيانات
-- كل الألوان عبر `?attr/` — لا قيم ثابتة في الـ layouts
+</td>
+<td width="50%" valign="top">
 
-### 🌍 اللغة | Languages
+### 🎨 الثيمات
+- **تلقائي** — يتبع النظام
+- **داكن** — أسود + أزرق
+- **فاتح** — أبيض + #3390EC
+- **بنفسجي** — Midnight Violet
+- **أزرق** — Telegram Dark
+
+كل الألوان عبر `?attr/` — تبديل فوري
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🌍 اللغة
 - العربية (RTL) + English (LTR)
 - تبديل فوري داخل الإعدادات
+- ترجمة أسماء الفرق من API
 - حفظ التفضيلات
-- أسماء الفرق تُترجم تلقائياً من API (`langId=1` → en، `langId=27` → ar)
+- جميع النصوص مترجمة
 
-### 🔒 الأمان | Security
-- الروابط الثابتة (`data.json`, `match.json`) مخفية داخل مكتبة **C++ native** (`libnative-lib.so`)
-- تشفير **XOR** للسلسلة النصية
-- **Strip** للرموز من المكتبة (لا أسماء دوال)
-- حماية المكدس (`-fstack-protector-all`)
-- Full RELRO + NX + PIE
-- فحص **Anti-Debug** (`TracerPid`)
+</td>
+<td width="50%" valign="top">
+
+### 🔒 الأمان
+- روابط API مخفية في `libnative-lib.so`
+- تشفير XOR للسلاسل
+- Strip كامل للرموز
+- Stack protection + RELRO + NX + PIE
+- Anti-debug (`TracerPid`)
+
+</td>
+</tr>
+</table>
 
 ---
 
-## 🛠 التقنيات | Tech Stack
+## 🛠 التقنيات
 
-| المجال | التقنية |
-|---|---|
+<div align="center">
+
+| الفئة | التقنية |
+|:---:|:---|
 | **اللغة** | Kotlin 2.0+ |
-| **المشغل** | AndroidX Media3 / ExoPlayer |
+| **المشغل** | AndroidX Media3 / ExoPlayer 1.4 |
 | **الشبكة** | OkHttp 5 |
-| **تحميل الصور** | Glide + Coil |
-| **الواجهة** | RecyclerView, CardView, Material3 |
-| **البلور** | Dimezis BlurView |
+| **الصور** | Glide 4.16 + Coil 2.5 |
+| **الواجهة** | RecyclerView · CardView · Material3 |
+| **البلور** | Dimezis BlurView 3.2 |
 | **الأنميشن** | Lottie |
-| **Native** | C++ (JNI) + CMake |
-| **التصميم** | Custom themes (`?attr/`) |
-| **التخزين** | SharedPreferences + Disk cache |
+| **Native** | C++17 · JNI · CMake |
+| **البناء** | CodeAssist / Gradle |
+
+</div>
 
 ---
 
-## 📋 المتطلبات | Requirements
+## 🚀 البدء السريع
 
-- Android **5.0+** (API 21+)
-- **Compile SDK** 36
-- **Target SDK** 36
-- **NDK** (لبناء `libnative-lib.so`)
+### المتطلبات
 
----
+| | |
+|:---|:---|
+| **Android** | 5.0+ (API 21+) |
+| **Compile SDK** | 36 |
+| **Target SDK** | 36 |
+| **NDK** | مطلوب لبناء `libnative-lib.so` |
 
-## 🚀 البناء | Build
+### البناء
 
-### CodeAssist (Android)
+```bash
+# 1. استنساخ
+git clone https://github.com/YOUR_USERNAME/blue-sport.git
+cd blue-sport
+
+# 2. بناء Release APK
+./gradlew assembleRelease
+
+# 3. النتيجة
+# app/build/outputs/apk/release/app-release.apk
