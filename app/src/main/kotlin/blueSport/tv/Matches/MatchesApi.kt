@@ -8,6 +8,7 @@ import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
 import java.util.concurrent.TimeUnit
 
 data class Team(
@@ -112,7 +113,10 @@ object MatchesApi {
         val competitions = config.optJSONArray("competitions")
             ?: throw Exception("competitions مفقود")
 
-        val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        // startTime يأتي بتوقيت timezone المُرسل للـ API، فيجب حساب "اليوم" بنفس التوقيت
+        val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
+            timeZone = TimeZone.getTimeZone(timezone)
+        }.format(Date())
         val matches = mutableListOf<Match>()
 
         for (i in 0 until competitions.length()) {
@@ -276,9 +280,11 @@ object MatchesApi {
 
     private fun formatTime(utc: String): String {
         return try {
-            val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US)
-            val date = sdf.parse(utc)
-            SimpleDateFormat("HH:mm", Locale.US).format(date)
+            // نقرأ ونعرض الوقت كما هو (بدون تحويل توقيت) لتفادي أي إزاحة
+            val utcZone = TimeZone.getTimeZone("UTC")
+            val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US).apply { timeZone = utcZone }
+            val date = sdf.parse(utc) ?: return ""
+            SimpleDateFormat("HH:mm", Locale.US).apply { timeZone = utcZone }.format(date)
         } catch (e: Exception) {
             ""
         }

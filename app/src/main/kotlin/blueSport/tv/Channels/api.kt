@@ -89,7 +89,13 @@ object Api {
         .build()
 
     @Volatile private var cache: Dataset? = null
-    @Volatile private var loading = false
+    @Volatile private var cacheJson: String? = null
+
+    private class Pending(val callback: Callback, val silent: Boolean)
+
+    private val lock = Any()
+    private val pending = mutableListOf<Pending>()
+    private var loading = false
 
     fun cached(): Dataset? = cache
 
@@ -107,8 +113,9 @@ object Api {
         val appCtx = context.applicationContext
 
         // 1) الذاكرة
-        if (!forceRefresh && cache?.isEmpty() == false) {
-            callback.onReady(cache!!)
+        val memory = cache
+        if (!forceRefresh && memory != null && !memory.isEmpty()) {
+            callback.onReady(memory)
             refresh(appCtx, callback, silent = true)
             return
         }
@@ -116,16 +123,19 @@ object Api {
         // 2) الكاش على القرص
         if (!forceRefresh) {
             val diskJson = readDisk(appCtx)
-            if (diskJson != null) {
+            val diskData = diskJson?.let {
                 try {
-                    val diskData = parse(diskJson)
-                    cache = diskData
-                    callback.onReady(diskData)
-                    refresh(appCtx, callback, silent = true)
-                    return
+                    parse(it)
                 } catch (_: Exception) {
-                    // كاش تالف — تجاهله
+                    null // كاش تالف — تجاهله
                 }
+            }
+            if (diskData != null && !diskData.isEmpty()) {
+                cache = diskData
+                cacheJson = diskJson
+                callback.onReady(diskData)
+                refresh(appCtx, callback, silent = true)
+                return
             }
         }
 
@@ -133,27 +143,49 @@ object Api {
         refresh(appCtx, callback, silent = false)
     }
 
+    /**
+     * كل المستدعين ينتظرون نتيجة نفس الطلب الجاري (لا يُهمَل أي callback).
+     */
     private fun refresh(context: Context, callback: Callback, silent: Boolean) {
-        if (loading) return
-        loading = true
+        synchronized(lock) {
+            pending.add(Pending(callback, silent))
+            if (loading) return
+            loading = true
+        }
+
         Thread {
+            var data: Dataset? = null
+            var error: Exception? = null
+            var changed = false
+
             try {
-                val (data, json) = fetch()
-                val changed = cache?.lastUpdated != data.lastUpdated
-
-                cache = data
+                val (fetched, json) = fetch()
+                changed = json != cacheJson
+                cache = fetched
+                cacheJson = json
                 writeDisk(context, json)
+                data = fetched
+            } catch (t: Throwable) {
+                error = if (t is Exception) t else RuntimeException(t)
+            }
 
-                // في التحديث الصامت: لا نزعج المستخدم إلا إذا تغيّر شيء
-                if (!silent || changed) {
-                    Handler(Looper.getMainLooper()).post { callback.onReady(data) }
-                }
-            } catch (e: Exception) {
-                if (!silent) {
-                    Handler(Looper.getMainLooper()).post { callback.onError(e) }
-                }
-            } finally {
+            val targets = synchronized(lock) {
+                val copy = pending.toList()
+                pending.clear()
                 loading = false
+                copy
+            }
+
+            Handler(Looper.getMainLooper()).post {
+                for (p in targets) {
+                    val d = data
+                    if (d != null) {
+                        // في التحديث الصامت: لا نزعج المستخدم إلا إذا تغيّر شيء
+                        if (!p.silent || changed) p.callback.onReady(d)
+                    } else if (!p.silent) {
+                        p.callback.onError(error ?: IOException("Unknown error"))
+                    }
+                }
             }
         }.start()
     }

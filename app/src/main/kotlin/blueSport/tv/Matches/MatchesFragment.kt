@@ -20,6 +20,7 @@ import android.view.animation.LinearInterpolator
 import android.widget.ImageButton
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.os.ConfigurationCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -71,8 +72,9 @@ class MatchesFragment : Fragment() {
 
     private val configCallback = object : ComponentCallbacks {
         override fun onConfigurationChanged(newConfig: Configuration) {
+            if (!isAdded || view == null) return
             updateColumns()
-            val newLang = newConfig.locales[0].language
+            val newLang = languageOf(newConfig)
             if (newLang != lastLanguage) {
                 lastLanguage = newLang
                 setupTabs()
@@ -81,6 +83,9 @@ class MatchesFragment : Fragment() {
         }
         override fun onLowMemory() {}
     }
+
+    private fun languageOf(config: Configuration): String =
+        ConfigurationCompat.getLocales(config).get(0)?.language ?: "ar"
 
     private fun isDoubleClick(): Boolean {
         val now = System.currentTimeMillis()
@@ -91,7 +96,7 @@ class MatchesFragment : Fragment() {
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        lastLanguage = context.resources.configuration.locales[0].language
+        lastLanguage = languageOf(context.resources.configuration)
         (context as? android.app.Activity)?.registerComponentCallbacks(configCallback)
     }
 
@@ -112,7 +117,7 @@ class MatchesFragment : Fragment() {
         toast = view.findViewById(R.id.toast)
 
         selectedTab = savedInstanceState?.getInt(KEY_TAB, 0) ?: 0
-        lastLanguage = resources.configuration.locales[0].language
+        lastLanguage = languageOf(resources.configuration)
 
         setupTabs()
         setupMatchList()
@@ -128,8 +133,7 @@ class MatchesFragment : Fragment() {
 
     // ==================== Columns ====================
 
-    private fun currentLanguage(): String =
-        resources.configuration.locales[0].language
+    private fun currentLanguage(): String = languageOf(resources.configuration)
 
     private fun calculateColumns(): Int {
         val config = resources.configuration
@@ -402,7 +406,7 @@ class MatchesFragment : Fragment() {
 
         val dataset = ChannelsApi.cached()
         if (dataset == null) {
-            showToast("البيانات غير متاحة حالياً", 1500)
+            showToast(getString(R.string.data_unavailable), 1500)
             return
         }
 
@@ -418,7 +422,7 @@ class MatchesFragment : Fragment() {
             ?: emptyList()
 
         if (servers.isEmpty()) {
-            showToast("لا توجد سيرفرات متاحة لهذه القناة", 1500)
+            showToast(getString(R.string.no_servers_available), 1500)
             return
         }
 
@@ -446,7 +450,7 @@ class MatchesFragment : Fragment() {
             startActivity(intent)
             requireActivity().overridePendingTransition(R.anim.fade_in_soft, R.anim.fade_out_soft)
         } catch (e: Exception) {
-            showToast("خطأ: ${e.message}", 3000)
+            showToast(getString(R.string.error_with_message, e.message ?: ""), 3000)
         }
     }
 
@@ -506,6 +510,8 @@ class MatchesFragment : Fragment() {
         refreshAnimator = null
         skeletonAdapter = null
         showingSkeleton = false
+        busy = false
+        isPulling = false
     }
 
     companion object {

@@ -8,6 +8,7 @@ import android.view.View
 import android.view.animation.DecelerateInterpolator
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.ConfigurationCompat
 import androidx.core.os.LocaleListCompat
 import androidx.fragment.app.Fragment
 import blueSport.tv.Channels.Api
@@ -107,7 +108,8 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
     // ==================== Language ====================
 
     private fun setupLanguage(view: View) {
-        val isEnglish = resources.configuration.locales[0].language == "en"
+        val isEnglish =
+            ConfigurationCompat.getLocales(resources.configuration).get(0)?.language == "en"
 
         segment(
             view,
