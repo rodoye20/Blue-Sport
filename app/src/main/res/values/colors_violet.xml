@@ -1,30 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="violet_blur_clear">#10091D</color>
-    <color name="violet_blur_overlay">#2D10091D</color>
+    <color name="violet_blur_clear">#101719</color>
+    <color name="violet_blur_overlay">#2D101719</color>
 
-    <color name="violet_primary">#FF9878C8</color>
-    <color name="violet_on_primary">#FFFFFFFF</color>
-    <color name="violet_ic_launcher_background">#10091D</color>
+    <color name="violet_primary">#FF85CED1</color>
+    <color name="violet_on_primary">#FF102123</color>
+    <color name="violet_ic_launcher_background">#101719</color>
 
-    <color name="violet_background_main">#10091D</color>
-    <color name="violet_card_bg">#191229</color>
-    <color name="violet_card_stroke">#332547</color>
-    <color name="violet_card_surface">#211832</color>
+    <color name="violet_background_main">#101719</color>
+    <color name="violet_card_bg">#192426</color>
+    <color name="violet_card_stroke">#304548</color>
+    <color name="violet_card_surface">#223235</color>
 
-    <color name="violet_text_primary">#F8F5FC</color>
-    <color name="violet_text_secondary">#B5A6C9</color>
+    <color name="violet_text_primary">#F5FAFA</color>
+    <color name="violet_text_secondary">#9BAFB0</color>
 
-    <color name="violet_accent_color">#9875C5</color>
-    <color name="violet_divider_color">#2A1D3B</color>
-    <color name="violet_icon_box_bg">#261B39</color>
+    <color name="violet_accent_color">#85CED1</color>
+    <color name="violet_divider_color">#293B3D</color>
+    <color name="violet_icon_box_bg">#223235</color>
 
-    <color name="violet_social_bg">#211832</color>
-    <color name="violet_social_stroke">#38294D</color>
+    <color name="violet_social_bg">#192426</color>
+    <color name="violet_social_stroke">#304548</color>
 
-    <color name="violet_department_normal">#211832</color>
-    <color name="violet_department_selected">#7650A8</color>
-    <color name="violet_department_normal_stroke">#38294D</color>
-    <color name="violet_department_text_normal">#E5DCEF</color>
-    <color name="violet_department_text_selected">#FFFFFF</color>
+    <color name="violet_department_normal">#223235</color>
+    <color name="violet_department_selected">#85CED1</color>
+    <color name="violet_department_normal_stroke">#304548</color>
+    <color name="violet_department_text_normal">#F5FAFA</color>
+    <color name="violet_department_text_selected">#102123</color>
 </resources>
